@@ -1,8 +1,37 @@
-# React + Vite
+SpaceX Mission Explorer
+Opis
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikacja webowa umożliwiająca przeglądanie misji kosmicznych SpaceX z wykorzystaniem publicznego API.
 
-Currently, two official plugins are available:
+Funkcjonalności
+wyszukiwanie misji
+wyświetlanie listy wyników
+filtrowanie danych
+tagowanie wyników
+widok szczegółów misji
+zapisywanie wybranych elementów (localStorage)
+Technologie
+React
+Vite
+React Router
+TanStack Query
+React Hook Form
+ESLint
+Prettier
+Uruchomienie
 
-- @vitejs/plugin-react uses Oxc
-- @vitejs/plugin-react-swc uses SWC
+npm install
+npm run dev
+
+Struktura projektu
+
+src/
+
+components – komponenty wielokrotnego użytku
+pages – widoki aplikacji
+services – komunikacja z API
+hooks – własne hooki
+utils – funkcje pomocnicze
+API
+
+Aplikacja korzysta z publicznego SpaceX API v4.
