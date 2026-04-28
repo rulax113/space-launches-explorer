@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLaunches } from '../hooks/useLaunches';
+import LaunchCard from '../components/LaunchCard';
 
 export default function SearchPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -16,32 +17,29 @@ export default function SearchPage() {
   if (isError) return <p>Blad pobierania danych</p>;
 
   return (
-    <div>
-      <h1>Wyszukaj misje</h1>
+    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
+      <h1>Wyszukaj misje SpaceX</h1>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
         <input
           type="text"
           placeholder="np. Falcon 9"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
+          style={{ padding: '8px', marginRight: '8px', width: '300px' }}
         />
-        <button type="submit">Szukaj</button>
+        <button type="submit" style={{ padding: '8px 16px' }}>
+          Szukaj
+        </button>
       </form>
 
-      {data && data.length === 0 && <p>Brak wynikow</p>}
+      {data && data.length === 0 && <p>Brak wynikow dla "{query}"</p>}
 
-      <ul>
-        {data &&
-          data.map((launch) => (
-            <li key={launch.id}>
-              <strong>{launch.name}</strong> —{' '}
-              {new Date(launch.date_utc).getFullYear()}
-              {' — '}
-              {launch.success ? 'Sukces' : 'Porazka'}
-            </li>
-          ))}
-      </ul>
+      <div>
+        {data && data.map((launch) => (
+          <LaunchCard key={launch.id} launch={launch} />
+        ))}
+      </div>
     </div>
   );
 }
