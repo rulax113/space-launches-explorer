@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import SearchPage from './pages/SearchPage';
 import DetailsPage from './pages/DetailsPage';
+import CollectionPage from './pages/CollectionPage';
 import Navbar from './components/Navbar';
 
 function Home() {
@@ -13,10 +14,6 @@ function Home() {
   );
 }
 
-function Collection() {
-  return <h1 style={{ padding: '20px' }}>Kolekcja</h1>;
-}
-
 function App() {
   return (
     <>
@@ -25,7 +22,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/item/:id" element={<DetailsPage />} />
-        <Route path="/collection" element={<Collection />} />
+        <Route path="/collection" element={<CollectionPage />} />
       </Routes>
     </>
   );
