@@ -6,5 +6,21 @@ export function useCollection() {
     return saved ? JSON.parse(saved) : [];
   });
 
-  return { collection, setCollection };
+  function addToCollection(launch) {
+    const updated = [...collection, launch];
+    setCollection(updated);
+    localStorage.setItem('spacex-collection', JSON.stringify(updated));
+  }
+
+  function removeFromCollection(id) {
+    const updated = collection.filter((item) => item.id !== id);
+    setCollection(updated);
+    localStorage.setItem('spacex-collection', JSON.stringify(updated));
+  }
+
+  function isInCollection(id) {
+    return collection.some((item) => item.id === id);
+  }
+
+  return { collection, addToCollection, removeFromCollection, isInCollection };
 }
