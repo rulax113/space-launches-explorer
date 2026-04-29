@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useLaunchDetails } from '../hooks/useLaunchDetails';
+import TagInput from '../components/TagInput';
 
 export default function DetailsPage() {
   const { id } = useParams();
@@ -33,6 +34,9 @@ export default function DetailsPage() {
           </a>
         </p>
       )}
+
+      <h3>🏷️ Tagi</h3>
+      <TagInput launchId={id} />
     </div>
   );
 }
