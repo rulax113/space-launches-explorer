@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useCollection } from '../hooks/useCollection';
+import { useTags } from '../hooks/useTags';
+import TagBadge from './TagBadge';
 
 export default function LaunchCard({ launch }) {
   const { addToCollection, removeFromCollection, isInCollection } = useCollection();
+  const { getTagsForLaunch } = useTags();
   const saved = isInCollection(launch.id);
+  const tags = getTagsForLaunch(launch.id);
 
   const isSuccess = launch.success === true;
   const isFailure = launch.success === false;
@@ -38,9 +42,17 @@ export default function LaunchCard({ launch }) {
         </span>
       </div>
 
-      <p style={{ margin: '0 0 14px', fontSize: '13px', color: '#6b7280' }}>
+      <p style={{ margin: '0 0 10px', fontSize: '13px', color: '#6b7280' }}>
         {new Date(launch.date_utc).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}
       </p>
+
+      {tags.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginBottom: '12px' }}>
+          {tags.map((tag) => (
+            <TagBadge key={tag} tag={tag} />
+          ))}
+        </div>
+      )}
 
       <div style={{ display: 'flex', gap: '8px' }}>
         <Link
