@@ -6,27 +6,33 @@ export function useTags() {
     return saved ? JSON.parse(saved) : {};
   });
 
-  function addTag(launchId, tag) {
-    const current = tags[launchId] || [];
-    if (current.includes(tag)) return;
-    const updated = { ...tags, [launchId]: [...current, tag] };
+  function save(updated) {
     setTags(updated);
     localStorage.setItem('spacex-tags', JSON.stringify(updated));
   }
 
+  function addTag(launchId, tag) {
+    const current = tags[launchId] || [];
+    if (current.includes(tag)) return;
+    save({ ...tags, [launchId]: [...current, tag] });
+  }
+
   function removeTag(launchId, tag) {
     const current = tags[launchId] || [];
-    const updated = {
-      ...tags,
-      [launchId]: current.filter((t) => t !== tag),
-    };
-    setTags(updated);
-    localStorage.setItem('spacex-tags', JSON.stringify(updated));
+    save({ ...tags, [launchId]: current.filter((t) => t !== tag) });
+  }
+
+  function editTag(launchId, oldTag, newTag) {
+    const trimmed = newTag.trim();
+    if (!trimmed || trimmed === oldTag) return;
+    const current = tags[launchId] || [];
+    if (current.includes(trimmed)) return;
+    save({ ...tags, [launchId]: current.map((t) => (t === oldTag ? trimmed : t)) });
   }
 
   function getTagsForLaunch(launchId) {
     return tags[launchId] || [];
   }
 
-  return { addTag, removeTag, getTagsForLaunch };
+  return { addTag, removeTag, editTag, getTagsForLaunch };
 }
