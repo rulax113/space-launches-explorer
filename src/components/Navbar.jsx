@@ -15,12 +15,13 @@ export default function Navbar() {
   return (
     <nav style={{
       background: '#111827',
-      padding: '0 24px',
+      padding: '0 32px',
       height: '56px',
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
       borderBottom: '1px solid rgba(255,255,255,0.08)',
+      width: '100%',
     }}>
       <NavLink to="/" style={{ color: '#fff', fontWeight: '700', textDecoration: 'none', fontSize: '15px', marginRight: '16px' }}>
         SpaceX Explorer
