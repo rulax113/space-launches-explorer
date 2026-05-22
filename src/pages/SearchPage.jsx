@@ -33,14 +33,14 @@ export default function SearchPage() {
     setQuery('');
   }
 
-  if (isLoading) return <p style={{ padding: '20px' }}>Ładowanie...</p>;
-  if (isError) return <p style={{ padding: '20px', color: '#b91c1c' }}>Błąd pobierania danych.</p>;
+  if (isLoading) return <p style={{ padding: '40px', color: '#94a3b8' }}>Ładowanie...</p>;
+  if (isError) return <p style={{ padding: '40px', color: '#b91c1c' }}>Błąd pobierania danych.</p>;
 
   const results = filtered(getTagsForLaunch);
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
-      <h1 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '20px', color: '#111827' }}>
+    <div style={{ width: '100%', maxWidth: '1100px', margin: '0 auto', padding: '32px 24px' }}>
+      <h1 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '24px', color: '#f1f5f9' }}>
         Misje SpaceX
       </h1>
 
@@ -54,11 +54,13 @@ export default function SearchPage() {
             style={{
               width: '100%',
               padding: '10px 36px 10px 12px',
-              border: '1px solid #d1d5db',
+              border: '1px solid #334155',
               borderRadius: '8px',
               fontSize: '14px',
               outline: 'none',
               boxSizing: 'border-box',
+              background: '#1e293b',
+              color: '#f1f5f9',
             }}
           />
           {searchTerm && (
@@ -66,38 +68,19 @@ export default function SearchPage() {
               type="button"
               onClick={handleClear}
               style={{
-                position: 'absolute',
-                right: '10px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: '#9ca3af',
-                fontSize: '18px',
-                lineHeight: 1,
-                padding: 0,
+                position: 'absolute', right: '10px', top: '50%',
+                transform: 'translateY(-50%)', background: 'none',
+                border: 'none', cursor: 'pointer', color: '#64748b',
+                fontSize: '18px', lineHeight: 1, padding: 0,
               }}
-              aria-label="Wyczyść"
-            >
-              ×
-            </button>
+            >×</button>
           )}
         </div>
-        <button
-          type="submit"
-          style={{
-            padding: '10px 20px',
-            background: '#1d4ed8',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontWeight: '600',
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-          }}
-        >
+        <button type="submit" style={{
+          padding: '10px 20px', background: '#1d4ed8', color: '#fff',
+          border: 'none', borderRadius: '8px', fontSize: '14px',
+          fontWeight: '600', cursor: 'pointer', whiteSpace: 'nowrap',
+        }}>
           Szukaj
         </button>
       </form>
@@ -109,61 +92,51 @@ export default function SearchPage() {
       />
 
       {allTags.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '16px' }}>
-          <span style={{ fontSize: '13px', color: '#6b7280', alignSelf: 'center', marginRight: '4px' }}>
-            Tagi:
-          </span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '16px', alignItems: 'center' }}>
+          <span style={{ fontSize: '13px', color: '#64748b' }}>Tagi:</span>
           {allTags.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => setActiveTag(activeTag === tag ? '' : tag)}
-              style={{
-                padding: '3px 10px',
-                borderRadius: '999px',
-                fontSize: '12px',
-                fontWeight: '500',
-                cursor: 'pointer',
-                border: '1px solid',
-                borderColor: activeTag === tag ? '#1d4ed8' : '#bfdbfe',
-                background: activeTag === tag ? '#1d4ed8' : '#eff6ff',
-                color: activeTag === tag ? '#fff' : '#1d4ed8',
-                transition: 'all 0.15s',
-              }}
-            >
+            <button key={tag} onClick={() => setActiveTag(activeTag === tag ? '' : tag)} style={{
+              padding: '3px 10px', borderRadius: '999px', fontSize: '12px',
+              fontWeight: '500', cursor: 'pointer', border: '1px solid',
+              borderColor: activeTag === tag ? '#1d4ed8' : '#334155',
+              background: activeTag === tag ? '#1d4ed8' : '#1e293b',
+              color: activeTag === tag ? '#fff' : '#94a3b8',
+              transition: 'all 0.15s',
+            }}>
               {tag}
             </button>
           ))}
           {activeTag && (
-            <button
-              onClick={() => setActiveTag('')}
-              style={{
-                padding: '3px 10px',
-                borderRadius: '999px',
-                fontSize: '12px',
-                fontWeight: '500',
-                cursor: 'pointer',
-                border: '1px solid #e5e7eb',
-                background: 'transparent',
-                color: '#6b7280',
-              }}
-            >
+            <button onClick={() => setActiveTag('')} style={{
+              padding: '3px 10px', borderRadius: '999px', fontSize: '12px',
+              cursor: 'pointer', border: '1px solid #334155',
+              background: 'transparent', color: '#64748b',
+            }}>
               Wyczyść
             </button>
           )}
         </div>
       )}
 
-      {results.length === 0 && (
-        <p style={{ color: '#6b7280', marginTop: '32px', textAlign: 'center' }}>
+      <p style={{ fontSize: '13px', color: '#475569', marginBottom: '16px' }}>
+        {results.length} {results.length === 1 ? 'wynik' : 'wyników'}
+      </p>
+
+      {results.length === 0 ? (
+        <p style={{ color: '#475569', textAlign: 'center', padding: '60px 0' }}>
           Brak wyników dla podanych filtrów.
         </p>
+      ) : (
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+          gap: '16px',
+        }}>
+          {results.map((launch) => (
+            <LaunchCard key={launch.id} launch={launch} />
+          ))}
+        </div>
       )}
-
-      <div>
-        {results.map((launch) => (
-          <LaunchCard key={launch.id} launch={launch} />
-        ))}
-      </div>
     </div>
   );
 }
