@@ -1,4 +1,3 @@
-// src/pages/SearchPage.jsx
 import { useState } from 'react';
 import { useLaunches } from '../hooks/useLaunches';
 import { useFilters } from '../hooks/useFilters';
