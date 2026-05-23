@@ -1,20 +1,23 @@
-# 🚀 SpaceX Explorer
+# SpaceX Explorer
 
-Aplikacja SPA do eksplorowania misji kosmicznych SpaceX.
+Aplikacja SPA do przeglądania misji kosmicznych SpaceX. Umożliwia wyszukiwanie, filtrowanie, tagowanie misji oraz tworzenie własnej kolekcji.
 
-## Opis
+## Funkcjonalności
 
-Projekt pozwala przeglądać, wyszukiwać i zapisywać misje SpaceX.
-Użytkownik może filtrować wyniki, tagować misje i tworzyć własną kolekcję.
+- Przeglądanie misji SpaceX z podziałem na sukces / porażkę
+- Wyszukiwanie misji po nazwie z przyciskiem reset
+- Filtrowanie po roku startu i statusie misji
+- Tagowanie misji — dodawanie, edytowanie (dwuklik) i usuwanie tagów
+- Filtrowanie listy misji po własnych tagach
+- Zapisywanie misji do prywatnej kolekcji
+- Dane kolekcji i tagów przechowywane w localStorage
 
 ## Technologie
 
-- React 18 + Vite
-- React Router v6
-- TanStack Query v5
-- React Hook Form
-- Vitest + React Testing Library
-- ESLint + Prettier
+- **React 18** + **Vite** — framework i bundler
+- **React Router v6** — routing SPA
+- **TanStack Query v5** — fetching i cachowanie danych z API
+- **SpaceX API v4** — publiczne REST API
 
 ## Uruchomienie
 
@@ -23,39 +26,49 @@ npm install
 npm run dev
 ```
 
-## Testy
+Aplikacja dostępna pod `http://localhost:5173`
 
-```bash
-npm test
-```
+## Struktura projektu
 
-## Architektura
-src/
-├── components/   # komponenty UI (LaunchCard, Navbar, FilterBar, TagInput)
-├── pages/        # widoki (SearchPage, DetailsPage, CollectionPage)
-├── hooks/        # logika (useLaunches, useCollection, useFilters, useTags)
-├── services/     # komunikacja z API (spacex.js)
-├── tests/        # testy automatyczne
-└── utils/        # funkcje pomocnicze
+**components/**
+- `LaunchCard.jsx` — karta misji z tagami i akcjami
+- `Navbar.jsx` — nawigacja z aktywnym linkiem
+- `FilterBar.jsx` — selecty statusu i roku
+- `TagBadge.jsx` — tag z edycją i usuwaniem
+- `TagInput.jsx` — formularz dodawania tagów
 
-## Integracja z API
+**pages/**
+- `SearchPage.jsx` — lista misji z wyszukiwarką
+- `DetailsPage.jsx` — szczegóły pojedynczej misji
+- `CollectionPage.jsx` — zapisane misje
 
-Projekt używa publicznego SpaceX API v4 (https://api.spacexdata.com/v4).
-Komunikacja odbywa się przez POST /launches/query z filtrowaniem po nazwie.
-Cała logika HTTP jest wydzielona do warstwy services/.
+**hooks/**
+- `useLaunches.js` — pobieranie listy misji
+- `useLaunchDetails.js` — pobieranie szczegółów misji
+- `useFilters.js` — logika filtrowania i wyszukiwania
+- `useCollection.js` — zarządzanie kolekcją
+- `useTags.js` — CRUD tagów
 
-## Funkcjonalności dodatkowe
+**services/**
+- `spacex.js` — komunikacja z API SpaceX v4
 
-### Filtrowanie wyników
-Użytkownik może filtrować misje po statusie (sukces/porażka) oraz roku startu.
-Logika filtrowania jest wydzielona do hooka useFilters.
+**router/**
+- `index.jsx` — definicja tras aplikacji
 
-### Tagowanie misji
-Użytkownik może dodawać własne tagi do każdej misji na stronie szczegółów.
-Tagi są zapisywane w localStorage i widoczne przy kolejnych wizytach.
+## API
 
-## Decyzje projektowe
+Projekt używa publicznego **SpaceX API v4** (`https://api.spacexdata.com/v4`).
 
-- TanStack Query do cachowania danych z API zamiast useEffect
-- localStorage do trwałości kolekcji i tagów bez potrzeby backendu
-- Podział na hooks/ i services/ dla czytelności i testowalności kodu
+| Endpoint | Opis |
+|----------|------|
+| `POST /launches/query` | Lista misji z filtrowaniem |
+| `GET /launches/:id` | Szczegóły misji |
+
+## Przechowywanie danych
+
+Aplikacja nie wymaga backendu ani logowania. Dane użytkownika zapisywane lokalnie:
+
+| Klucz localStorage | Zawartość |
+|--------------------|-----------|
+| `spacex-collection` | Lista zapisanych misji |
+| `spacex-tags` | Tagi przypisane do misji |
