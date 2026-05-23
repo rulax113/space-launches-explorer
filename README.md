@@ -61,7 +61,7 @@ Projekt używa publicznego **SpaceX API v4** (`https://api.spacexdata.com/v4`).
 
 | Endpoint | Opis |
 |----------|------|
-| `POST /launches/query` | Lista misji z filtrowaniem |
+| `GET /launches/query` | Lista misji z filtrowaniem |
 | `GET /launches/:id` | Szczegóły misji |
 
 ## Przechowywanie danych
