@@ -1,51 +1,42 @@
 import { useCollection } from '../hooks/useCollection';
 import { Link } from 'react-router-dom';
+import LaunchCard from '../components/LaunchCard';
 
 export default function CollectionPage() {
-  const { collection, removeFromCollection } = useCollection();
+  const { collection } = useCollection();
 
   if (collection.length === 0) {
     return (
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
-        <h1>Moja kolekcja</h1>
-        <p>Nie masz jeszcze żadnych zapisanych misji. <Link to="/search">Wyszukaj misje →</Link></p>
+      <div style={{ width: '100%', maxWidth: '1100px', margin: '0 auto', padding: '32px 24px' }}>
+        <h1 style={{ fontSize: '24px', fontWeight: '700', color: '#f1f5f9', marginBottom: '12px' }}>
+          Moja kolekcja
+        </h1>
+        <p style={{ color: '#64748b' }}>
+          Nie masz jeszcze żadnych zapisanych misji.{' '}
+          <Link to="/search" style={{ color: '#60a5fa' }}>Wyszukaj misje →</Link>
+        </p>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
-      <h1>Moja kolekcja ({collection.length})</h1>
+    <div style={{ width: '100%', maxWidth: '1100px', margin: '0 auto', padding: '32px 24px' }}>
+      <h1 style={{ fontSize: '24px', fontWeight: '700', color: '#f1f5f9', marginBottom: '8px' }}>
+        Moja kolekcja
+      </h1>
+      <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '24px' }}>
+        {collection.length} {collection.length === 1 ? 'zapisana misja' : 'zapisanych misji'}
+      </p>
 
-      {collection.map((launch) => (
-        <div key={launch.id} style={{
-          border: '1px solid #ccc',
-          borderRadius: '8px',
-          padding: '16px',
-          margin: '8px 0',
-        }}>
-          <h2>{launch.name}</h2>
-          <p>📅 {new Date(launch.date_utc).toLocaleDateString('pl-PL')}</p>
-          <p>{launch.success ? '✅ Sukces' : '❌ Porażka'}</p>
-
-          <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
-            <Link to={`/item/${launch.id}`}>Zobacz szczegóły →</Link>
-            <button
-              onClick={() => removeFromCollection(launch.id)}
-              style={{
-                background: '#e74c3c',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                padding: '4px 12px',
-                cursor: 'pointer',
-              }}
-            >
-              💔 Usuń z kolekcji
-            </button>
-          </div>
-        </div>
-      ))}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+        gap: '16px',
+      }}>
+        {collection.map((launch) => (
+          <LaunchCard key={launch.id} launch={launch} />
+        ))}
+      </div>
     </div>
   );
 }

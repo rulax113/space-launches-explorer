@@ -4,7 +4,7 @@ import { useTags } from '../hooks/useTags';
 
 export default function TagInput({ launchId }) {
   const [input, setInput] = useState('');
-  const { addTag, removeTag, getTagsForLaunch } = useTags();
+  const { addTag, removeTag, editTag, getTagsForLaunch } = useTags();
   const tags = getTagsForLaunch(launchId);
 
   function handleAdd(e) {
@@ -16,15 +16,21 @@ export default function TagInput({ launchId }) {
 
   return (
     <div style={{ marginTop: '8px' }}>
-      <div style={{ marginBottom: '4px' }}>
-        {tags.map((tag) => (
-          <TagBadge
-            key={tag}
-            tag={tag}
-            onRemove={() => removeTag(launchId, tag)}
-          />
-        ))}
-      </div>
+      {tags.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
+          {tags.map((tag) => (
+            <TagBadge
+              key={tag}
+              tag={tag}
+              onRemove={() => removeTag(launchId, tag)}
+              onEdit={(old, next) => editTag(launchId, old, next)}
+            />
+          ))}
+          <p style={{ width: '100%', fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>
+            Kliknij dwukrotnie tag aby edytować
+          </p>
+        </div>
+      )}
 
       <form onSubmit={handleAdd} style={{ display: 'flex', gap: '6px' }}>
         <input
@@ -32,20 +38,30 @@ export default function TagInput({ launchId }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Dodaj tag..."
-          style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #ccc' }}
+          maxLength={32}
+          style={{
+            padding: '6px 10px',
+            border: '1px solid #d1d5db',
+            borderRadius: '6px',
+            fontSize: '13px',
+            outline: 'none',
+            width: '160px',
+          }}
         />
         <button
           type="submit"
           style={{
-            padding: '4px 10px',
-            background: '#3498db',
-            color: 'white',
+            padding: '6px 12px',
+            background: '#1d4ed8',
+            color: '#fff',
             border: 'none',
-            borderRadius: '4px',
+            borderRadius: '6px',
             cursor: 'pointer',
+            fontSize: '13px',
+            fontWeight: '600',
           }}
         >
-          +
+          + Dodaj
         </button>
       </form>
     </div>
