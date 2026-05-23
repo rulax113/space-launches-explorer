@@ -26,6 +26,9 @@ export default function TagInput({ launchId }) {
               onEdit={(old, next) => editTag(launchId, old, next)}
             />
           ))}
+          <p style={{ width: '100%', fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>
+            Kliknij dwukrotnie tag aby edytować
+          </p>
         </div>
       )}
 

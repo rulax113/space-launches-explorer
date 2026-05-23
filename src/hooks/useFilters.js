@@ -15,7 +15,7 @@ export function useFilters(data) {
       const matchSuccess =
         successFilter === 'all' ||
         (successFilter === 'success' && launch.success === true) ||
-        (successFilter === 'failure' && launch.success === false);
+        (successFilter === 'failure' && launch.success === null);
 
       const matchYear =
         yearFilter === 'all' ||

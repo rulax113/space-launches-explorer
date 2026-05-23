@@ -10,7 +10,7 @@ export default function LaunchCard({ launch }) {
   const tags = getTagsForLaunch(launch.id);
 
   const isSuccess = launch.success === true;
-  const isFailure = launch.success === false;
+  const isFailure = launch.success === null;
 
   const statusColors = isSuccess
     ? { bg: '#d1fae5', color: '#065f46', dot: '#10b981' }
